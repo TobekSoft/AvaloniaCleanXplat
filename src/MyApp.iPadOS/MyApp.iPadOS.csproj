@@ -1,17 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
+  <PropertyGroup Condition="'$(EnableAppleTargets)' != 'true'">
+    <!-- Empty library: see EnableAppleTargets in Directory.Build.props. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(EnableAppleTargets)' == 'true'">
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-ios</TargetFramework>
     <SupportedOSPlatformVersion>13.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(EnableAppleTargets)' == 'true'">
     <PackageReference Include="Avalonia.iOS" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="Avalonia.Fonts.Inter" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(EnableAppleTargets)' == 'true'">
     <ProjectReference Include="..\MyApp.Mobile\MyApp.Mobile.csproj" />
   </ItemGroup>
 </Project>

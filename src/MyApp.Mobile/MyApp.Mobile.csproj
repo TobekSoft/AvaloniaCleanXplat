@@ -1,7 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- net10.0 is for MyApp.Mobile.Tests; the apps use the platform targets. -->
-    <TargetFrameworks>net10.0;net10.0-android;net10.0-ios</TargetFrameworks>
+    <TargetFrameworks>net10.0;net10.0-android</TargetFrameworks>
+    <TargetFrameworks Condition="'$(EnableAppleTargets)' == 'true'">$(TargetFrameworks);net10.0-ios</TargetFrameworks>
   </PropertyGroup>
 
   <ItemGroup>

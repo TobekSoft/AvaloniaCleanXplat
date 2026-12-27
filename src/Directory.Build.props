@@ -4,4 +4,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
+
+  <!-- The iOS and iPadOS apps are built on macOS only. Elsewhere they build as empty libraries, so the
+       whole solution still builds. Override with -p:EnableAppleTargets=true (needs the ios workload). -->
+  <PropertyGroup Condition="'$(EnableAppleTargets)' == ''">
+    <EnableAppleTargets>false</EnableAppleTargets>
+    <EnableAppleTargets Condition="$([MSBuild]::IsOSPlatform('OSX'))">true</EnableAppleTargets>
+  </PropertyGroup>
 </Project>
