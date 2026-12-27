@@ -42,6 +42,7 @@
       "modifiers": [
         {
           "exclude": [
+            ".github/**",
             ".idea/**",
             "LICENSE",
             "README.md",
