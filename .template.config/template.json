@@ -41,6 +41,14 @@
       "target": "./",
       "modifiers": [
         {
+          "exclude": [
+            ".idea/**",
+            "LICENSE",
+            "README.md",
+            "TEMPLATE_SPEC.md"
+          ]
+        },
+        {
           "condition": "NoApi",
           "exclude": [
             "src/MyApp.Infrastructure/**",
