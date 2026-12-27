@@ -11,8 +11,8 @@ permissions:
 jobs:
   simulator:
     name: ${{ matrix.app }}
-    # The current ios workload needs Xcode 27, which the macos-* images do not have.
-    runs-on: xcode-27
+    # The xcode-27 image would suit the current ios workload, but its machines were never free (December 2026).
+    runs-on: macos-26
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -37,10 +37,11 @@ jobs:
           path: template
           persist-credentials: false
 
-      # The image also has newer SDKs; the template is for .NET 10.
+      # Pinned to the last workload version for Xcode 26: this image has no Xcode 27. To unpin, move to an
+      # image with the current Xcode, use version 10.0.100 with latestFeature, and drop workloadVersion.
       - name: Use the .NET 10 SDK
         run: |
-          echo '{ "sdk": { "version": "10.0.100", "rollForward": "latestFeature" } }' > global.json
+          echo '{ "sdk": { "version": "10.0.303", "rollForward": "latestPatch", "workloadVersion": "10.0.303.1" } }' > global.json
           dotnet --version
 
       # MyApp.Mobile also targets Android, so restoring it needs that workload too.
@@ -54,11 +55,11 @@ jobs:
           ls "$packs" | grep -i ios || true
           version="$(ls "$packs" | sed -n 's/^Microsoft\.iOS\.Sdk\.net10\.0_//p' | sort -V | tail -n 1)"
           echo "The ios workload is for Xcode ${version:-unknown}"
-          if [ -n "$version" ] && [ -d "/Applications/Xcode_$version.app" ]; then
-            sudo xcode-select -s "/Applications/Xcode_$version.app"
-          else
-            echo "::warning::No Xcode $version on this image, using the default one"
+          if [ -z "$version" ] || [ ! -d "/Applications/Xcode_$version.app" ]; then
+            echo "::error::The ios workload needs Xcode ${version:-(unknown)}, which this image does not have"
+            exit 1
           fi
+          sudo xcode-select -s "/Applications/Xcode_$version.app"
           xcodebuild -version
 
       # A class in the Application project brings its namespace into being, as any real project has.
