@@ -413,7 +413,7 @@ Each test project contains a single `PlaceholderTests.cs`:
 //
 // Popular test frameworks:   xUnit, NUnit, MSTest
 // Popular mocking libraries: NSubstitute, Moq, FakeItEasy
-// Popular assertion libraries: FluentAssertions, Shouldly
+// Popular assertion libraries: Shouldly
 //
 // This project references [ProjectUnderTest] and is ready to go.
 
