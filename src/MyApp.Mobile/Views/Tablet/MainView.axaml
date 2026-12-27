@@ -3,7 +3,9 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="820" d:DesignHeight="1180"
-             x:Class="MyApp.Mobile.Views.Tablet.MainView">
+             xmlns:vm="using:MyApp.Mobile.ViewModels"
+             x:Class="MyApp.Mobile.Views.Tablet.MainView"
+             x:DataType="vm:MainViewModel">
 
     <TextBlock Text="{Binding Greeting}"
                HorizontalAlignment="Center"
