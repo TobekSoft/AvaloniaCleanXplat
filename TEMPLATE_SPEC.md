@@ -469,8 +469,10 @@ A template that bakes in a test framework is making a choice on behalf of every 
 
 ```
 /
-├── .github/workflows/
-│   └── apple.yml           ← tests the iOS and iPadOS apps in a simulator,
+├── .github/
+│   ├── scripts/            ← the steps of the workflow
+│   └── workflows/
+│       └── apple.yml       ← tests the iOS and iPadOS apps in a simulator,
 │                             started by hand from the Actions tab
 ├── .template.config/
 │   └── template.json       ← template options and what they exclude
