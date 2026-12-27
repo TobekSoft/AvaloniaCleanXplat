@@ -5,7 +5,7 @@ using MyApp.Mobile.Bootstrap;
 
 namespace MyApp.iPadOS;
 
-public partial class App : Application
+public partial class App : Avalonia.Application
 {
     public override void Initialize()
     {

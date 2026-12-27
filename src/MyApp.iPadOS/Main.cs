@@ -2,7 +2,7 @@ using UIKit;
 
 namespace MyApp.iPadOS;
 
-public class Application
+public class Program
 {
     static void Main(string[] args)
     {
