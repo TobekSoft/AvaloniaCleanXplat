@@ -1,9 +1,9 @@
 using System.Diagnostics.CodeAnalysis;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using MyApp.Desktop.ViewModels.Base;
+using MyApp.Views.Desktop.ViewModels.Base;
 
-namespace MyApp.Desktop;
+namespace MyApp.Views.Desktop;
 
 [RequiresUnreferencedCode("ViewLocator uses reflection to resolve views from MyApp.Views.Desktop.")]
 public class ViewLocator : IDataTemplate
@@ -12,14 +12,12 @@ public class ViewLocator : IDataTemplate
     {
         if (param is null) return null;
 
-        // Maps MyApp.Desktop.ViewModels.XxxViewModel → MyApp.Views.Desktop.Pages.XxxView
+        // Maps MyApp.Views.Desktop.ViewModels.XxxViewModel → MyApp.Views.Desktop.Pages.XxxView
         var viewName = param.GetType().FullName!
-            .Replace(".Desktop.ViewModels.", ".Views.Desktop.Pages.", StringComparison.Ordinal)
+            .Replace(".Views.Desktop.ViewModels.", ".Views.Desktop.Pages.", StringComparison.Ordinal)
             .Replace("ViewModel", "View", StringComparison.Ordinal);
 
-        var type = AppDomain.CurrentDomain.GetAssemblies()
-            .Select(a => a.GetType(viewName))
-            .FirstOrDefault(t => t is not null);
+        var type = typeof(ViewLocator).Assembly.GetType(viewName);
 
         if (type is not null)
             return (Control)Activator.CreateInstance(type)!;

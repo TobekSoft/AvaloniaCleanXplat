@@ -1,8 +1,8 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using MyApp.Desktop.ViewModels;
 using MyApp.Views.Desktop.Pages;
+using MyApp.Views.Desktop.ViewModels;
 
 namespace MyApp.Desktop;
 

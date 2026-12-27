@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
-using MyApp.Browser.ViewModels.Base;
+using MyApp.Views.Desktop.ViewModels.Base;
 
-namespace MyApp.Browser.ViewModels;
+namespace MyApp.Views.Desktop.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {

@@ -1,6 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace MyApp.Desktop.ViewModels.Base;
+namespace MyApp.Views.Desktop.ViewModels.Base;
 
 public abstract class ViewModelBase : ObservableObject
 {

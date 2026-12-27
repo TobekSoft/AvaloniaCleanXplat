@@ -178,65 +178,68 @@ MyApp.API/
 
 ### MyApp.Desktop
 
-Avalonia desktop entry point and all desktop client concerns. Targets Windows, Linux, and macOS through build targets — no separate per-OS projects needed. Views live in MyApp.Views.Desktop to allow sharing with the browser target.
+Avalonia desktop entry point and all desktop client concerns. Targets Windows, Linux, and macOS through build targets — no separate per-OS projects needed. Views, view models, DTOs and HTTP services live in MyApp.Views.Desktop, shared with the browser target. What stays here is what only a desktop app can do.
 
 ```
 MyApp.Desktop/
     Assets/                 ← desktop-only icons, images, fonts
-    Services/               ← HTTP client service implementations
-    DTOs/                   ← desktop-specific DTOs
-                               full fat, broadly editable
-    ViewModels/
-        Base/
-            ViewModelBase.cs    ← extends ObservableObject
-                                   common desktop VM infrastructure
+    Services/               ← OS-only services: files, tray, notifications
+                               implement interfaces from MyApp.Views.Desktop
     Converters/             ← IValueConverter implementations
     Extensions/             ← service registration helpers
     Program.cs
     App.axaml               ← registers the view locator
     App.axaml.cs            ← creates the main window
-    ViewLocator.cs          ← finds views in MyApp.Views.Desktop by name
 ```
 
-**NuGet references:** Avalonia, Avalonia.Desktop, Fluent theme, Inter font, developer tools (Debug only), CommunityToolkit.Mvvm\
+**NuGet references:** Avalonia, Avalonia.Desktop, Fluent theme, Inter font, developer tools (Debug only)\
 **Project references:** MyApp.Domain, MyApp.Application, MyApp.Views.Desktop
 
 ---
 
 ### MyApp.Views.Desktop
 
-Extracted desktop view library. Exists as a separate project so that both MyApp.Desktop and MyApp.Browser can reference it without circular dependencies.
+Shared desktop class library, consumed by MyApp.Desktop and MyApp.Browser, as MyApp.Mobile is by the mobile entry points. Holds the views and everything they are built on: view models, DTOs and services. It is a separate project so that both apps can reference it without circular dependencies.
+
+Bindings are compiled: each view names its view model in `x:DataType`, so a mistyped binding fails the build.
+
+Where the two apps need different behaviour, the view model uses an interface from `Services/` and each app supplies its own implementation.
 
 ```
 MyApp.Views.Desktop/
     Assets/                 ← assets the views use, such as the window icon
     Controls/               ← reusable user controls
-    Pages/                  ← the main window and full page views
     Converters/             ← desktop-specific value converters
+    DTOs/                   ← desktop-specific DTOs
+                               full fat, broadly editable
+    Pages/                  ← the main window and full page views
+    Services/               ← HTTP client services, and interfaces for
+                               what each app implements itself
+    ViewModels/
+        Base/
+            ViewModelBase.cs    ← extends ObservableObject
+                                   common desktop VM infrastructure
+    ViewLocator.cs          ← finds the view for a view model by name
 ```
 
-**NuGet references:** Avalonia, Fluent theme, Inter font\
+**NuGet references:** Avalonia, Fluent theme, Inter font, CommunityToolkit.Mvvm\
 **Project references:** MyApp.Domain, MyApp.Application
 
 ---
 
 ### MyApp.Browser *(optional — excluded by --NoBrowser)*
 
-Avalonia WASM entry point, running directly on the .NET WebAssembly runtime (no Blazor). Shares desktop views on the basis that a browser on a desktop is a desktop experience. Developers targeting mobile browsers should extract MyApp.Views.Browser and wire accordingly.
+Avalonia WASM entry point, running directly on the .NET WebAssembly runtime (no Blazor). Shares desktop views and view models on the basis that a browser on a desktop is a desktop experience. Developers targeting mobile browsers should extract MyApp.Views.Browser and wire accordingly.
 
 ```
 MyApp.Browser/
     wwwroot/                ← static web assets
-    ViewModels/
-        Base/
-            ViewModelBase.cs    ← extends ObservableObject
     App.axaml               ← registers the view locator
     App.axaml.cs            ← creates the main view
-    ViewLocator.cs          ← finds views in MyApp.Views.Desktop by name
     Program.cs              ← WASM entry point
 ```
 
-**NuGet references:** Avalonia.Browser, Fluent theme, Inter font, CommunityToolkit.Mvvm\
+**NuGet references:** Avalonia.Browser, Fluent theme, Inter font\
 **Project references:** MyApp.Domain, MyApp.Application, MyApp.Views.Desktop
 
 ---
@@ -435,6 +438,10 @@ Android and iOS require separate entry point projects by necessity — different
 ### Why does Browser share Desktop views?
 
 A browser on a desktop is a desktop experience. This is an opinionated default. Fork it if you disagree — that's what the MIT licence is for.
+
+### Why are view models shared between Desktop and Browser?
+
+The two apps show the same views, so they need the same view models. One copy also lets each view name its view model's type, which compiled bindings need. A view model that has to differ in the browser gets a class of its own.
 
 ### Why are mobile DTOs record-based?
 
