@@ -26,7 +26,22 @@ MyApp.Domain
 
 ---
 
+## Requirements
+
+- .NET 10 SDK
+- Browser: the `wasm-tools` workload
+- Android: the `android` workload and the Android SDK
+- iOS and iPadOS: a Mac with Xcode and the `ios` workload
+
+The iOS and iPadOS apps are built on macOS only. On Windows and Linux they build as empty libraries, so the rest of the solution still builds. Pass `-p:EnableAppleTargets=true` to build them anyway (this needs the `ios` workload).
+
+If the build can't find the Android SDK, pass its folder: `-p:AndroidSdkDirectory=/path/to/android-sdk`.
+
+---
+
 ## Install
+
+From the root of a clone of this repository:
 
 ```
 dotnet new install .
@@ -52,7 +67,7 @@ dotnet new avalonia-clean-xplat -n MyApp
 | ------------------- | -------- | -------------------------------------------------------------------- |
 | `--NoApi`           | `false`  | Exclude `MyApp.Infrastructure`, `MyApp.API`, and their test projects |
 | `--NoBrowser`       | `false`  | Exclude `MyApp.Browser` (WASM target)                                |
-| `--AvaloniaVersion` | `12.0.2` | Avalonia package version across all projects                         |
+| `--AvaloniaVersion` | `12.0.2` | Version of the core Avalonia packages in all projects                |
 
 
 ### Examples
@@ -83,7 +98,10 @@ After `dotnet new avalonia-clean-xplat -n TodoApp`:
 
 ```
 TodoApp/
+├── TodoApp.slnx
 └── src/
+    ├── Directory.Build.props
+    ├── Directory.Packages.props
     ├── TodoApp.Domain/
     ├── TodoApp.Application/
     ├── TodoApp.Infrastructure/
@@ -101,32 +119,40 @@ TodoApp/
     ├── TodoApp.Infrastructure.Tests/
     ├── TodoApp.API.Tests/
     ├── TodoApp.Desktop.Tests/
-    ├── TodoApp.Mobile.Tests/
-    └── TodoApp.slnx
+    └── TodoApp.Mobile.Tests/
 ```
 
-The solution file is pre-wired. Open `TodoApp.slnx` and build.
+The solution file is pre-wired. Open `TodoApp.slnx` and build. Package versions are all in `src/Directory.Packages.props`.
 
 ---
 
 ## Test frameworks
 
-Test projects reference only their production counterpart — no test framework NuGet packages are included. Add your preferred framework:
+Test projects reference only their production counterpart — no test framework NuGet packages are included. Add your preferred framework, from the `src/` folder. For xUnit:
 
 ```
+dotnet add TodoApp.Domain.Tests package Microsoft.NET.Test.Sdk
 dotnet add TodoApp.Domain.Tests package xunit
 dotnet add TodoApp.Domain.Tests package xunit.runner.visualstudio
-dotnet add TodoApp.Domain.Tests package FluentAssertions
+dotnet add TodoApp.Domain.Tests package Shouldly
 ```
+
+Don't leave out `Microsoft.NET.Test.Sdk`: without it `dotnet test` fails.
+
+---
 
 ## Packaging as a NuGet template
 
+From the folder that holds your clone, not inside it:
+
 ```
-dotnet new install Microsoft.TemplateEngine.Authoring.Templates
-dotnet new templatepack -n "AvaloniaCleanXplat.Templates"
+dotnet new install Microsoft.TemplateEngine.Authoring.Templates@10.0.100
+dotnet new templatepack -n AvaloniaCleanXplat.Templates -o AvaloniaCleanXplat.Templates
 ```
 
-Move the `template/` folder into the generated `content/` folder, fill in the `.csproj` metadata, then:
+The version matters: the 11.0 authoring templates don't work with the .NET 10 SDK.
+
+Delete `content/SampleTemplate`, copy the committed files of this repository (without `bin/` and `obj/`) into `content/avalonia-clean-xplat/`, and fill in the `.csproj` metadata. Then, in the `AvaloniaCleanXplat.Templates` folder:
 
 ```
 dotnet pack
@@ -137,4 +163,4 @@ dotnet new install bin/Release/AvaloniaCleanXplat.Templates.1.0.0.nupkg
 
 ## Licence
 
-MIT Licence. See [LICENCE](LICENCE).
+MIT Licence. See [LICENSE](LICENSE).
