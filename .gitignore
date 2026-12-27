@@ -1,0 +1,27 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+*.binlog
+
+# Test results
+TestResults/
+*.trx
+coverage*.xml
+coverage*.json
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Per-user IDE files
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Operating system files
+.DS_Store
+Thumbs.db
