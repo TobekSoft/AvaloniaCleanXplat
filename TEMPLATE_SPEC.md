@@ -231,6 +231,8 @@ MyApp.Views.Desktop/
 
 Avalonia WASM entry point, running directly on the .NET WebAssembly runtime (no Blazor). Shares desktop views and view models on the basis that a browser on a desktop is a desktop experience. Developers targeting mobile browsers should extract MyApp.Views.Browser and wire accordingly.
 
+Publishing trims the app: code that nothing refers to directly is removed. The view locator finds views by name, so `MyApp.Browser.csproj` keeps the whole MyApp.Views.Desktop assembly (`TrimmerRootAssembly`). The publish still gives warning IL2026 about `ViewLocator`, which is expected. MyApp.Desktop isn't trimmed by default; if you turn trimming on there, add the same line to its project file.
+
 ```
 MyApp.Browser/
     wwwroot/                ← static web assets

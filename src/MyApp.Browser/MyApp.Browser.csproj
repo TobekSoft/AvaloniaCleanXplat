@@ -16,4 +16,9 @@
     <ProjectReference Include="..\MyApp.Application\MyApp.Application.csproj" />
     <ProjectReference Include="..\MyApp.Views.Desktop\MyApp.Views.Desktop.csproj" />
   </ItemGroup>
+
+  <!-- ViewLocator finds views by name, so trimming must not remove them. -->
+  <ItemGroup>
+    <TrimmerRootAssembly Include="MyApp.Views.Desktop" />
+  </ItemGroup>
 </Project>
