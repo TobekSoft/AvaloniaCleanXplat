@@ -67,7 +67,7 @@ dotnet new avalonia-clean-xplat -n MyApp
 | ------------------- | -------- | -------------------------------------------------------------------- |
 | `--NoApi`           | `false`  | Exclude `MyApp.Infrastructure`, `MyApp.API`, and their test projects |
 | `--NoBrowser`       | `false`  | Exclude `MyApp.Browser` (WASM target)                                |
-| `--AvaloniaVersion` | `12.0.2` | Version of the core Avalonia packages in all projects                |
+| `--AvaloniaVersion` | `12.2.2` | Version of the core Avalonia packages in all projects                |
 
 
 ### Examples

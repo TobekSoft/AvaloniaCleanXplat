@@ -21,7 +21,7 @@ MIT. See [LICENSE](LICENSE).
 - **Template name:** Avalonia Clean Architecture Cross-Platform
 - **Short name:** `avalonia-clean-xplat`
 - **Framework:** .NET 10+
-- **Avalonia version:** 12.0.2+
+- **Avalonia version:** 12.2.2+
 
 ---
 

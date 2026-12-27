@@ -29,9 +29,9 @@
     "AvaloniaVersion": {
       "type": "parameter",
       "datatype": "string",
-      "defaultValue": "12.0.2",
+      "defaultValue": "12.2.2",
       "longName": "avalonia-version",
-      "replaces": "12.0.2",
+      "replaces": "12.2.2",
       "description": "The Avalonia package version to use"
     }
   },
